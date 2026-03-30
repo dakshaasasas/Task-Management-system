@@ -1,0 +1,49 @@
+# .NET
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.suo
+*.csproj.user
+.vs/
+.vscode/
+
+# Node
+node_modules/
+package-lock.json
+dist/
+.angular/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# Build
+build/
+coverage/
+
+# Dependencies
+/node_modules
+/.angular/cache
+
+# Misc
+.cache/
+temp/
+*.tmp

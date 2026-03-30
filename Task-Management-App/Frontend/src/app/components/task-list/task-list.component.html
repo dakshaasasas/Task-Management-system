@@ -1,0 +1,90 @@
+<div class="task-list-container">
+  <div class="task-list-header">
+    <h2>My Tasks</h2>
+    <button class="btn btn-refresh" (click)="refreshTasks()">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    ✗ {{ errorMessage }}
+  </div>
+
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-label">Total Tasks</div>
+      <div class="stat-value">{{ tasks.length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value" style="color: #10b981;">{{ getCompletedCount() }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value" style="color: #f59e0b;">{{ getPendingCount() }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Progress</div>
+      <div class="stat-value" style="color: #3b82f6;">{{ getProgressPercentage() }}%</div>
+    </div>
+  </div>
+
+  <div class="filter-container">
+    <label for="filter">Filter:</label>
+    <select [(ngModel)]="filterStatus" id="filter" class="filter-select">
+      <option value="All">All Tasks</option>
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading tasks...</p>
+  </div>
+
+  <div *ngIf="!loading && getFilteredTasks().length === 0" class="no-tasks">
+    <p>📭 No tasks to display</p>
+    <small>Create a new task to get started!</small>
+  </div>
+
+  <div *ngIf="!loading && getFilteredTasks().length > 0" class="tasks-grid">
+    <div *ngFor="let task of getFilteredTasks()" class="task-card" [class.completed]="task.status === 'Completed'">
+      <div class="task-header">
+        <div class="task-checkbox">
+          <input
+            type="checkbox"
+            [checked]="task.status === 'Completed'"
+            (change)="toggleTaskStatus(task.id)"
+            class="checkbox"
+          />
+        </div>
+        <h3 class="task-title" [class.completed-text]="task.status === 'Completed'">
+          {{ task.title }}
+        </h3>
+        <span class="task-status" [class.status-completed]="task.status === 'Completed'">
+          {{ task.status }}
+        </span>
+      </div>
+
+      <div *ngIf="task.description" class="task-description">
+        {{ task.description }}
+      </div>
+
+      <div class="task-meta">
+        <small>
+          📅 Created: {{ formatDate(task.createdAt) }}
+        </small>
+        <small *ngIf="task.completedAt">
+          ✓ Completed: {{ formatDate(task.completedAt) }}
+        </small>
+      </div>
+
+      <div class="task-actions">
+        <button class="btn btn-small btn-secondary" (click)="deleteTask(task.id)">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
